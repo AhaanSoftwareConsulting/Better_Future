@@ -1,0 +1,387 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.font-inter{
+    font-family:"Inter", sans-serif;
+}
+.font-nunito{
+    font-family:"Nunito", sans-serif;
+}
+
+
+
+/* =============================
+   Anchor Fix
+============================= */
+.anchor {
+  position: absolute;
+}
+
+/* =============================
+   Nav Container
+============================= */
+.nav-5 {
+  position: relative;
+}
+
+/* =============================
+   Nav Item
+============================= */
+.nav-5 .item {
+  position: relative;
+  display: inline-block;
+  background: transparent;
+  z-index: 2;
+  margin-bottom: 20px;
+  transition: 0.3s ease-in-out;
+}
+
+/* =============================
+   Main Visible Text
+============================= */
+.nav-5 .linktext {
+  position: relative; /* IMPORTANT FIX */
+  z-index: 2;
+  transition: 0.3s ease-in-out;
+  transform: translate(0, 0);
+  text-shadow: rgba(133, 185, 255, 0);
+}
+
+/* =============================
+   Blue Flying Text (Before Hover)
+============================= */
+.nav-5 .linktext::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+
+  opacity: 0;
+  visibility: hidden;
+
+  transform: translate(-20px, -50px) rotate(-20deg);
+  transition: 0.3s ease-in-out;
+
+  color: #0167BA;
+  white-space: nowrap;
+}
+
+/* =============================
+   Rotated Background Text Box
+============================= */
+.nav-5 .testbox {
+  position: absolute;
+  left: 50%;
+  top: 10px;
+
+  width: 100%;
+  height: 25px;
+
+  text-align: right;
+  overflow: hidden;
+
+  opacity: 0;
+
+  transform: translate(20px, -50px) rotate(20deg);
+  transition: 0.3s ease-in-out;
+}
+
+/* Minor alignment fix */
+.nav-5 .fix {
+  left: calc(50% - 0.5px);
+}
+
+/* Text inside rotated box */
+.nav-5 .testbox span {
+  position: absolute;
+  left: -38%;
+font-size: 18px;
+
+opacity: 0;
+  color: #0167BA;
+
+
+  transition: 0.3s ease-in-out;
+}
+
+/* =============================
+   HOVER STATE
+============================= */
+
+/* Show flying text */
+.nav-5 .item:hover .linktext::after {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(0, 0) rotate(0);
+}
+
+/* Hide original text smoothly */
+.nav-5 .item:hover .linktext {
+  color: transparent;
+  transition-delay: 0.2s;
+}
+
+/* Show rotated box */
+.nav-5 .item:hover .testbox {
+  opacity: 1;
+  transform: translate(0, 0) rotate(0);
+}
+
+
+/* Marker wrapper */
+.map-marker {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 62px;
+  height: 62px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  isolation: isolate;
+}
+
+/* Outer dashed ring */
+.marker-ring {
+  position: absolute;
+  width: 62px;
+  height: 62px;
+  border: 1px dashed #1C1C1C;
+  border-radius: 31px;
+  animation: rotateRing 10s linear infinite;
+  filter: drop-shadow(0px 4px 37.6px rgba(0, 0, 0, 0.25));
+   z-index: 10;
+   inset: 0;
+}
+
+/* Inner white circle */
+.marker-core {
+  width: 46px;
+  height: 46px;
+  background: #FFFFFF;
+  font-weight: 600;
+  color: #1C1C1C;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.marker-core:hover{
+  background-color: #1C1C1C;
+  color:white;
+}
+/* Tooltip */
+.marker-tooltip {
+  position: absolute;
+  top: -100px;
+  left: 75px;
+  width: 400px;
+  height: 260px;
+  background: white;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: all 0.3s ease;
+  pointer-events: none;
+  z-index: 20;
+}
+
+/* Show tooltip on hover */
+.map-marker:hover .marker-tooltip {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+/* Rotation animation */
+@keyframes rotateRing {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (min-width:375px) and (max-width:640px){
+  /* Marker wrapper */
+.map-marker {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 24px;
+  height: 24px;
+}
+
+/* Outer dashed ring */
+.marker-ring {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+}
+
+/* Inner white circle */
+.marker-core {
+  width: 12px;
+  height: 12px;
+}
+
+}
+
+@media (min-width:641px) and (max-width:1023px){
+  /* Marker wrapper */
+.map-marker {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 38px;
+  height: 38px;
+}
+
+/* Outer dashed ring */
+.marker-ring {
+  position: absolute;
+  width: 38px;
+  height: 38px;
+}
+
+/* Inner white circle */
+.marker-core {
+  width: 28px;
+  height: 28px;
+}
+
+}
+
+/* ===============================
+   Neon Button Effect
+================================ */
+
+.neon-btn {
+  position: relative;
+  display: inline-block;
+  text-decoration: none;
+  transition: 0.5s;
+  overflow: hidden;
+}
+
+/* Hover effect */
+.neon-btn:hover {
+  background: white;
+  color: #050801;
+  box-shadow:
+    0 0 5px white,
+    0 0 25px white,
+    0 0 50px white,
+    0 0 200px white;
+}
+
+/* Common span styling */
+.neon-btn span {
+  position: absolute;
+  display: block;
+}
+
+/* TOP BORDER */
+.neon-btn span:nth-child(1) {
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, white);
+  animation: neonTop 1.2s linear infinite;
+}
+
+@keyframes neonTop {
+  0% { left: -100%; }
+  100% { left: 100%; }
+}
+
+/* RIGHT BORDER */
+.neon-btn span:nth-child(2) {
+  top: -100%;
+  right: 0;
+  width: 2px;
+  height: 100%;
+  background: linear-gradient(180deg, transparent, white);
+  animation: neonRight 1.2s linear infinite;
+  animation-delay: 0.3s;
+}
+
+@keyframes neonRight {
+  0% { top: -100%; }
+  100% { top: 100%; }
+}
+
+/* BOTTOM BORDER */
+.neon-btn span:nth-child(3) {
+  bottom: 0;
+  right: -100%;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(270deg, transparent, white);
+  animation: neonBottom 1.2s linear infinite;
+  animation-delay: 0.6s;
+}
+
+@keyframes neonBottom {
+  0% { right: -100%; }
+  100% { right: 100%; }
+}
+
+/* LEFT BORDER */
+.neon-btn span:nth-child(4) {
+  bottom: -100%;
+  left: 0;
+  width: 2px;
+  height: 100%;
+  background: linear-gradient(360deg, transparent, white);
+  animation: neonLeft 1.2s linear infinite;
+  animation-delay: 0.9s;
+}
+
+@keyframes neonLeft {
+  0% { bottom: -100%; }
+  100% { bottom: 100%; }
+}
+
+
+.btn-style505 {
+  border-color: transparent;
+  color: white;
+  transition: all 0.5s ease;
+}
+
+.btn-style505:hover {
+  box-shadow: inset 0 0 0 2em white;
+  border-color: #0167BA;
+  color: #0167BA;
+}
+.click-btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  border: 1px solid #0167BA;
+  transition: all 0.4s ease;
+  position: relative;
+  overflow: hidden;
+}
+.search-btn {
+  color: #FF5B01;
+  transition: all 0.3s ease;
+}
+
+.search-btn:hover {
+  background: #FF5B01;
+  color: white;
+  transform: scale(1.08);
+  box-shadow: 0 10px 25px rgba(255, 91, 1, 0.4);
+}
+
+.search-icon {
+  transition: transform 0.4s ease;
+}
+
+.search-btn:hover .search-icon {
+  transform: rotate(15deg) scale(1.1);
+}

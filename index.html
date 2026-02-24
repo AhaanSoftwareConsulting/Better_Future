@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BetterFuture</title>
+
+  <!-- Font (Optional but recommended) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="./dist/output.css">
+  <link rel="stylesheet" href="./src/input.css">
+</head>
+
+<body class="bg-white">
+
+  <div id="introOverlay" class="fixed inset-0 z-[999] bg-white flex items-center justify-center">
+
+        <a href="/" class="text-decoration-none"><img src="./images/logo.png" alt="logo" id="introLogo"
+            class="w-[112px] h-[51px] md:w-[192px] md:h-[81px]"></a>
+      </div>
+
+  <header class="relative text-[#1C1C1C] overflow-hidden">
+    <nav class="flex items-center justify-between px-4 md:px-10 xl:px-20 lg:gap-[128px] xl:gap-[298px]">
+
+      <!-- Logo -->
+      <div id="headerLogo" class="flex items-start lg:items-center py-[20px] opacity-0">
+
+        <a href="/" class="text-decoration-none"><img src="./images/logo.png" alt="logo"
+            class="w-[112px] h-[51px] md:w-[192px] md:h-[81px]"></a>
+      </div>
+      <!-- Desktop Menu -->
+      <div class="hidden lg:flex items-center font-medium font-inter py-[22.5px] opacity-0 translate-y-4 transition-all duration-500"
+                id="deskMenu">
+
+        <!-- Menu -->
+        <a class="anchor" name="nav-5"></a>
+<ul class="nav-5 flex  gap-3 xl:gap-5 items-center">
+          <li><a class="item p-2.5 lg:text-base xl:text-lg font-semibold font-inter hover:text-[#0167BA]" href="#about"><div data-text="About" class="linktext">About</div>
+      <div class="testbox"><span>About</span></div></a></li>
+          <li><a class="item p-2.5 lg:text-base xl:text-lg font-semibold font-inter hover:text-[#0167BA]" href="#services"><div data-text="Services" class="linktext">Services</div>
+      <div class="testbox fix"><span>Services</span></div></a></li>
+          <li><a class="item p-2.5 lg:text-base xl:text-lg font-semibold font-inter hover:text-[#0167BA]" href="#contact"><div data-text="Contact Us" class="linktext">Contact Us</div>
+      <div class="testbox"><span>Contact Us</span></div></a></li>
+        </ul>
+
+        <!-- Icons + CTA -->
+        <div class="flex items-center lg:ms-[80px] xl:ms-[200px]
+        ms-[200px] gap-5">
+          <div class="search flex items-center ">
+            <a href="javascript:void(0)" onclick="openSearch()"
+              class="search-btn w-[52px] h-[52px] rounded-full shadow-md bg-white flex items-center justify-center group">
+             <svg width="21" height="21" viewBox="0 0 21 21"  xmlns="http://www.w3.org/2000/svg">
+<path d="M19.9399 18.348L15.4877 13.8939C16.8226 12.1544 17.4458 9.97216 17.2309 7.78998C17.0161 5.60781 15.9792 3.58907 14.3306 2.14328C12.6821 0.697486 10.5453 -0.0670986 8.35376 0.00462578C6.16221 0.0763502 4.07999 0.979013 2.5295 2.5295C0.979013 4.07999 0.0763502 6.16221 0.00462578 8.35376C-0.0670986 10.5453 0.697486 12.6821 2.14328 14.3306C3.58907 15.9792 5.60781 17.0161 7.78998 17.2309C9.97216 17.4458 12.1544 16.8226 13.8939 15.4877L18.3499 19.9445C18.4545 20.0492 18.5787 20.1322 18.7155 20.1888C18.8522 20.2455 18.9987 20.2746 19.1467 20.2746C19.2947 20.2746 19.4413 20.2455 19.578 20.1888C19.7147 20.1322 19.839 20.0492 19.9436 19.9445C20.0482 19.8399 20.1313 19.7157 20.1879 19.5789C20.2445 19.4422 20.2737 19.2957 20.2737 19.1477C20.2737 18.9997 20.2445 18.8531 20.1879 18.7164C20.1313 18.5797 20.0482 18.4554 19.9436 18.3508L19.9399 18.348ZM2.26891 8.64392C2.26891 7.38306 2.6428 6.15052 3.3433 5.10215C4.04379 4.05379 5.03943 3.23669 6.20431 2.75418C7.36919 2.27167 8.65099 2.14543 9.88762 2.39141C11.1242 2.63739 12.2602 3.24455 13.1517 4.13611C14.0433 5.02767 14.6504 6.16359 14.8964 7.40021C15.1424 8.63684 15.0162 9.91864 14.5336 11.0835C14.0511 12.2484 13.234 13.244 12.1857 13.9445C11.1373 14.645 9.90477 15.0189 8.64392 15.0189C6.95369 15.0172 5.3332 14.345 4.13803 13.1498C2.94286 11.9546 2.27065 10.3341 2.26891 8.64392Z" fill="#FF5B01" class="group-hover:fill-[#fff] transition"/>
+</svg>
+            </a>
+          </div>
+          <!-- CTA -->
+          <a href="#" class="click-btn btn-style505 py-5 px-8 bg-[#0167BA]
+          rounded-full text-base text-white font-inter w-full">
+            Get In Touch
+          </a>
+        </div>
+      </div>
+      <!-- ================= MOBILE Menu Button ================= -->
+      <button class="lg:hidden" onclick="document.getElementById('mobileMenu').classList.remove('translate-x-full')">
+        <svg xmlns="http://www.w3.org/2000/svg" height="36px" viewBox="0 -960 960 960" width="36px" fill="#0167BA">
+          <path d="M120-240v-80h720v80H120Zm0-200v-80h720v80H120Zm0-200v-80h720v80H120Z" />
+        </svg>
+      </button>
+    </nav>
+    <div class="relative hidden lg:flex">
+
+      <!-- Search Box -->
+      <div id="searchBox"
+        class="absolute translate-x-1/2 mx-auto left-80 -top-4 w-[380px] bg-white rounded-xl shadow-lg p-4 hidden">
+        <button onclick="closeSearch()" class="absolute top-4 right-4 text-gray-500 hover:text-black text-2xl">
+          ×
+        </button>
+
+        <input id="searchInput" type="text" placeholder="Search products..."
+          class="w-full border  border-black rounded-md px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#025DAE]"
+          oninput="searchProducts()" />
+
+        <!-- RESULTS -->
+        <ul id="searchResults" class="mt-3 max-h-64 overflow-y-auto divide-y"></ul>
+      </div>
+
+    </div>
+
+  </header>
+  <template id="search-item-template">
+    <li class="flex gap-3 items-center p-3 hover:bg-gray-100 cursor-pointer">
+      <img class="w-10 h-10 object-contain rounded" />
+      <div>
+        <p class="title text-sm font-medium text-gray-900"></p>
+        <p class="price text-xs text-gray-500"></p>
+      </div>
+    </li>
+  </template>
+
+  
+<!-- ================= HERO SECTION ================= -->
+<section id="hero"
+  class="relative min-[375px]:h-[60vh] min-[430px]:h-[40vh] md:min-h-screen rounded-b-3xl lg:rounded-b-[100px] 
+  bg-cover bg-center bg-no-repeat overflow-hidden"
+  style="background-image:url('./images/banner.png');">
+
+
+  <div class="absolute inset-0 flex items-center px-4 md:px-10  md:py-32 lg:py-[212px] lg:px-20">
+    
+    <div class="text-start text-white max-w-4xl">
+
+      <h1 id="heroTitle"
+        class="reveal-wrapper font-nunito text-white font-bold text-3xl md:text-[54px] md:leading-[64px] lg:text-6xl lg:leading-[74px]">
+
+        <span class="reveal-text">Creating Stable Homes.</span>
+        <br class="hidden md:block" />
+
+        <span class="reveal-text font-extrabold italic">
+          Nurturing Better Futures.
+        </span>
+
+      </h1>
+
+      <p id="heroText"
+        class="mt-2 font-semibold italic font-nunito text-md md:text-xl md:leading-[30px] text-white">Providing compassionate,
+        professional residential care and outreach<br class="hidden md:block" /> services in safe, supportive
+        environments.</p>
+
+      <div id="heroButtons" class="mt-5 flex gap-4 ">
+        <a href="#" 
+   class="click-btn btn-style505 py-3 px-6 lg:py-5 lg:px-8 bg-[#0167BA] 
+   rounded-full text-sm md:text-base text-white font-inter">
+   Contact Our Team
+</a>
+
+       <a href="#"
+  class="neon-btn py-3 px-6 lg:py-5 lg:px-8 bg-transparent border border-white/10
+  rounded-full text-xs md:text-base text-white font-inter relative overflow-hidden">
+
+  <span></span>
+  <span></span>
+  <span></span>
+  <span></span>
+
+  View Our Services
+</a>
+
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+
+  <!-- ================= ABOUT SECTION ================= -->
+  <section class=" mx-auto relative px-4 md:px-10 pt-20 lg:px-20">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+
+      <!-- LEFT COLUMN -->
+      <div class="relative ">
+
+        <!-- Experience Badge -->
+        <div
+          class=" reveal-wrapper absolute -top-16 md:top-12 lg:top-2 left-4 bg-[#7EAF2F] text-white rounded-full px-7 py-5 items-center justify-center z-10 shadow-lg">
+          <p class="text-5xl italic font-bold leading-none text-center reveal-text">10+</p>
+          <p class="text-xl font-semibold text-center reveal-text">Years of Experience</p>
+        </div>
+
+        <div class="flex gap-4 items-end grid grid-cols-12">
+
+          <!-- Small Image -->
+          <div class="col-span-5 reveal-left">
+            <img src="./images/abtimg1.png" alt="Care moment" class="rounded-xl object-cover w-full h-[382px]" />
+          </div>
+
+          <!-- Large Image -->
+          <div class="col-span-7 reveal-up">
+            <img src="./images/abtimg2.png" alt="Caregiver with children"
+              class="rounded-xl rounded-br-[200px] object-cover w-full h-full " />
+          </div>
+
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN -->
+      <div class="">
+        <h2 class="text-3xl md:text-[45px] font-bold leading-[55px] font-nunito text-[#1c1c1c] reveal-wrapper">
+          Who We Are <br />
+          <span class="font-extrabold italic text-[#0167BA] reveal-text">& Why We
+            Care</span>
+        </h2>
+
+        <p class="mt-6 text-[#1C1C1C] font-inter text-base text-justify leading-relaxed max-w-xl">
+          At Better Futures, we provide compassionate residential care and
+          outreach support for children and young people who need a safe,
+          stable place to call home. Our approach is centred on trust,
+          understanding, and the belief that every child deserves the
+          opportunity to feel secure, valued, and supported.
+        </p>
+
+        <p class="mt-6 text-[#1C1C1C] font-inter text-base text-justify leading-relaxed max-w-xl">
+          We work closely with families, local authorities, and partner
+          organisations to deliver care that is not only professional and
+          compliant, but also deeply personal. By creating nurturing
+          environments and tailored care plans, we help children build
+          confidence, develop life skills, and move forward with hope.
+        </p>
+
+        <a
+          class="click-btn btn-style505 mt-8 inline-flex items-center justify-center bg-[#0167BA] font-inter text-white px-8 py-4 rounded-full font-medium hover:bg-blue-700 transition reveal-up">
+          Learn More About Our Story
+      </a>
+      </div>
+
+    </div>
+    <!-- Dashed divider -->
+    <div class="flex justify-center pt-20">
+      <div class="w-full lg:mx-[189px] border-b-2 border-dashed border-[#0167BA]"></div>
+    </div>
+
+  </section>
+
+  <!-- ================= VIDEO SECTION ================= -->
+  <section class="relative pt-20 overflow-hidden">
+    <!-- Yellow background (starts from half of video) -->
+
+    <div class="relative z-20 max-w-6xl mx-auto px-4 text-center">
+
+      <!-- Heading -->
+      <h2 class="text-2xl md:text-[45px] font-bold md:leading-[55px] font-nunito text-[#1C1C1C] reveal-wrapper ">
+        Take a look at our facilities<br />
+
+        <span class="font-extrabold text-[#0167BA] italic reveal-text">
+          to find out why they are the best
+        </span>
+      </h2>
+
+      <!-- Video Card -->
+      <div class="relative mt-10 mx-auto max-w-4xl reveal-left">
+        <img src="./images/videobanner.png" alt="Facilities video"
+          class="w-full h-[260px] sm:h-[340px] md:h-[440px] lg:h-[584px] object-cover rounded-[40px]" />
+
+        <!-- Play Button -->
+        <div class="absolute inset-0 flex items-center justify-center">
+          <button class=" w-16 h-16 md:w-24 md:h-24 lg:w-[146px] lg:h-[146px] rounded-full shadow-md bg-white flex items-center justify-center">
+            <img src="./images/play.png" alt="" class="w-8 h-8 md:w-10 md:h-10 lg:w-16 lg:h-16 ml-2">
+          </button>
+        </div>
+      </div>
+
+      <!-- CTA Button -->
+      <div class="mt-12">
+        <a href="#" class="click-btn btn-style505 py-5 px-8 bg-[#0167BA] rounded-full text-base text-white font-inter">
+          View Our Services
+        </a>
+      </div>
+
+
+    </div>
+    <div class="relative -z-10 -mt-96 h-[468px] bg-[#FFC90233] rounded-b-2xl lg:rounded-b-[100px]"> </div>
+  </section>
+  
+  <!-- ================= GRID CARD SECTION ================= -->
+  <section class="relative px-4 py-20 md:px-10 lg:px-20 overflow-hidden">
+    <div class="relative mx-auto text-center">
+      <!-- Heading -->
+      <h2 class="text-2xl md:text-[45px] font-bold leading-relaxed md:leading-[55px] font-nunito text-[#1C1C1C] reveal-wrapper">
+        How We Support<br />
+        <span class="text-[#0167BA] italic reveal-text">
+          Children & Young People
+        </span>
+      </h2>
+    </div>
+    <div class="relative grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-[27px] mx-auto pt-8 md:pt-14 pb-10">
+      <div class="card bg-[#FFB68E] w-full h-[398px] rounded-xl pt-2.5 reveal-up">
+        <img src="./images/card1.png" alt="" class="w-full rounded-xl px-2.5">
+        <p class="font-nunito font-bold text-[ #1c1c1c] text-[22px] leading-relaxed mt-[22px] mb-[10px] px-2.5">
+          Residential Care</p>
+        <p class="text-[#1c1c1c] text-base font-inter leading-normal px-2.5">Our residential homes provide safe,
+          structured, and nurturing environments where children and young people can feel secure and supported.</p>
+        <div class="-mt-5 right-0 flex justify-end">
+          <a href="#" class=" w-[52px] h-[52px] rounded-full shadow-md bg-white flex items-center justify-center">
+            <img src="./images/arrow.png" alt="" class="w-6 h-6">
+          </a>
+        </div>
+      </div>
+      <div class="card bg-[#FFEA9D] w-full h-[398px] rounded-xl pt-2.5 reveal-up">
+        <img src="./images/card2.png" alt="" class="w-full rounded-xl px-2.5">
+        <p class="font-nunito font-bold text-[ #1c1c1c] text-[22px] leading-relaxed mt-[22px] mb-[10px] px-2.5">Outreach
+          & Support</p>
+        <p class="text-[#1c1c1c] text-base font-inter leading-normal px-2.5">Providing guidance and practical support
+          beyond the home to help children and families thrive within their communities.</p>
+        <div class="-mt-5 md:mt-1 right-0 flex justify-end">
+          <a href="#" class=" w-[52px] h-[52px] rounded-full shadow-md bg-white flex items-center justify-center">
+            <img src="./images/arrow.png" alt="" class="w-6 h-6">
+          </a>
+        </div>
+      </div>
+      <div class="card bg-[#6DE8FF] w-full h-[398px] rounded-xl pt-2.5 reveal-up">
+        <img src="./images/card3.png" alt="" class="w-full rounded-xl px-2.5">
+        <p class="font-nunito font-bold text-[ #1c1c1c] text-[22px] leading-relaxed mt-[22px] mb-[10px] px-2.5">
+          Individual Care Planning</p>
+        <p class="text-[#1c1c1c] text-base font-inter leading-normal px-2.5">Every child at Better Futures receives a
+          carefully developed care plan shaped around their emotional, social, and practical needs.</p>
+        <div class="-mt-5 lg:mt-1 right-0 flex justify-end">
+          <a href="#" class=" w-[52px] h-[52px] rounded-full shadow-md bg-white flex items-center justify-center">
+            <img src="./images/arrow.png" alt="" class="w-6 h-6">
+          </a>
+        </div>
+      </div>
+      <div class="card bg-[#C2EF79] w-full h-[398px] rounded-xl pt-2.5 reveal-up">
+        <img src="./images/card4.png" alt="" class="w-full rounded-xl px-2.5">
+        <p class="font-nunito font-bold text-[ #1c1c1c] text-[22px] leading-relaxed mt-[22px] mb-[10px] px-2.5">Family &
+          Community </p>
+        <p class="text-[#1c1c1c] text-base font-inter leading-normal px-2.5">We work closely with families, carers, and
+          local community partners to ensure every child receives consistent, joined-up support.</p>
+        <div class="-mt-5 right-0 flex justify-end">
+          <a href="#" class=" w-[52px] h-[52px] rounded-full shadow-md bg-white flex items-center justify-center">
+            <img src="./images/arrow.png" alt="" class="w-6 h-6">
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="mt-12 relative  mx-auto text-center">
+      <a href="#" class="click-btn btn-style505 py-5 px-8 bg-[#0167BA] rounded-full text-base text-white font-inter">
+        Explore Our Services
+      </a>
+    </div>
+  </section>
+
+  <!-- ================= WHY CHOOSE US SECTION ================= -->
+  <section class="relative py-20 rounded-t-2xl lg:rounded-t-[100px] bg-[#FFC90233]">
+    <div class="relative px-4 md:px-10 lg:px-20">
+      <h2 class=" reveal-wrapper text-3xl md:text-[45px] font-bold leading-relaxed md:leading-[55px] font-nunito text-[#1C1C1C] text-center">
+        Why Choose
+        <span class="font-extrabold text-[#0167BA] italic reveal-text">
+          Better Futures
+        </span>
+      </h2>
+
+      <!-- SVG BEHIND -->
+      <svg class="hidden md:block absolute left-1/2 top-48 -translate-x-1/2 max-w-xl xl:max-w-[1000px] max-w-full z-0" viewBox="0 0 998 255" fill="none"
+        xmlns="http://www.w3.org/2000/svg">
+        <path
+          d="M1.82713 54.3372C90.7221 149.526 316.027 317.198 506.085 226.377C743.658 112.851 639.168 -56.1884 996.827 22.8299"
+          stroke="#333333" stroke-opacity="0.3" stroke-width="5" stroke-dasharray="6 6" />
+      </svg>
+
+      <!-- CIRCLES ABOVE -->
+      <div class="relative z-10 mx-auto mt-10">
+        <div class="grid grid-cols-3 md:grid-cols-3 items-center text-center md:gap-[75px] xl:gap-[150px]">
+
+          <div
+            class="relative w-28 h-28 md:w-48 md:h-48 xl:w-[327px] xl:h-[327px] bg-white rounded-full items-center justify-center flex flex-col -mt-52 reveal-left">
+            <img src="./images/c1.png" alt="" class="w-10 h-10 md:w-16 md:h-16  xl:w-[100px] xl:h-[100px]">
+            <p class="mt-3 md:mt-5 text-sm md:text-xl xl:text-2xl leading-none font-bold font-nunito text-[#0167BA]">Safe & Secure<br /> Homes</p>
+          </div>
+
+
+          <div
+            class="relative w-28 h-28 md:w-48 md:h-48 xl:w-[327px] xl:h-[327px] bg-white rounded-full items-center justify-center flex flex-col mt-24 md:mt-40 reveal-up">
+            <img src="./images/c2.png" alt="" class="w-10 h-10 md:w-16 md:h-16  xl:w-[100px] xl:h-[100px]">
+            <p class="mt-3 md:mt-5 text-sm md:text-xl xl:text-2xl leading-none font-bold font-nunito text-[#0167BA]">Experienced<br />Care Teams</p>
+          </div>
+
+
+          <div
+            class="relative w-28 h-28 md:w-48 md:h-48 xl:w-[327px] xl:h-[327px] bg-white rounded-full items-center justify-center flex flex-col -mt-52 reveal-up">
+            <img src="./images/c3.png" alt="" class="w-10 h-10 md:w-16 md:h-16  xl:w-[100px] xl:h-[100px]">
+            <p class="mt-3 md:mt-5 text-sm md:text-xl xl:text-2xl leading-none font-bold font-nunito text-[#0167BA]">Personalized<br />Care Plans</p>
+          </div>
+
+
+        </div>
+      </div>
+
+    </div>
+    <div class="mt-16 relative  mx-auto text-center">
+      <a href="#" class="click-btn btn-style505 py-5 px-8 bg-[#0167BA] rounded-full text-base text-white font-inter">
+        Get in Touch with Us
+      </a>
+    </div>
+  </section>
+
+  <!-- ================= MAP & TOOLTIP SECTION ================= -->
+  <section class="relative py-10 lg:pt-20 lg:pb-15 overflow-hidden">
+    <div class="relative mx-auto text-start px-4 md:px-10 lg:px-20">
+      <!-- Heading -->
+      <h2 class="reveal-wrapper text-2xl md:text-3xl lg:text-[45px] font-bold lg:leading-[55px] font-nunito text-[#1C1C1C] ">
+        Our Homes & <br class="hidden xl:block"/>
+        <span class="font-extrabold text-[#0167BA] italic reveal-text">
+          Outreach Hubs
+        </span>
+        <p class=" mt-4 font-inter text-sm lg:text-xl text-[#1C1C1C] leading-relaxed italic">
+          Better Futures operates safe, welcoming residential homes and outreach hubs across key <br
+            class="hidden md:block" />regions, providing tailored support close to the communities we serve.
+        </p>
+      </h2>
+    </div>
+
+    <!-- MAP WRAPPER -->
+    <div class="relative w-full mt-8 px-4 md:px-8 mx-auto">
+
+      <!-- Real SVG World Map -->
+      <img
+        src="./images/map.png"
+        alt="World Map"
+        class="w-full select-none reveal-left"
+      />
+
+      <!-- ================= MARKER 1 (UK) ================= -->
+      <div class="map-marker reveal-up" style="top:31%; left:46%; ">
+        <div class="marker-ring"></div>
+        <div class="marker-core">
+          <span class="plus-icon text-base md:text-4xl font-[380] -mt-1 md:-mt-2 items-center justify-center">+</span>
+        </div>
+
+        <!-- Tooltip -->
+        <div class="marker-tooltip  py-5 px-4 rounded-2xl">
+          <div class="flex items-start gap-[10px]">
+            <div class="bg-[#FF5B01] px-[12px] py-[14px] rounded-md">
+              <img src="./images/House.png" alt="" class="w-12 h-10">
+            </div>
+            <div>
+              <h4 class="font-extrabold text-2xl leading-relaxed font-nunito">
+                Better Futures – North London
+              </h4>
+              <p class="text-lg text-[#7EAF2F] font-inter italic">
+                Residential Care Home
+              </p>
+            </div>
+          </div>
+          <div class="mt-4 ">
+            <p class="font-inter text-[#1C1C1C] font-medium text-base leading-normal">
+              Supporting children in a safe, nurturing environment
+            </p>
+          </div>
+          <div class="flex mt-2.5 gap-4">
+            <div class="flex items-center justify-center">
+              <img src="./images/location.png" alt="" class="w-8 h-8">
+              <p class="text-base font-inter">North London</p>
+            </div>
+            <div>
+             <a href="#" class="click-btn btn-style505 py-5 px-8 bg-[#0167BA]
+          rounded-full text-base text-white font-inter w-full">
+            Get In Touch
+          </a>
+          </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================= MARKER 2 (USA) ================= -->
+      <div class="map-marker reveal-up" style="top:40%; left:23%; ">
+        <div class="marker-ring"></div>
+        <div class="marker-core">
+          <span class="plus-icon text-base md:text-4xl font-[380] -mt-1 md:-mt-2 items-center justify-center">+</span>
+        </div>
+        <!-- Tooltip -->
+        <div class="marker-tooltip  py-5 px-4 rounded-2xl">
+          <div class="flex items-start gap-[10px]">
+            <div class="bg-[#FF5B01] px-[12px] py-[14px] rounded-md">
+              <img src="./images/House.png" alt="" class="w-12 h-10">
+            </div>
+            <div>
+              <h4 class="font-extrabold text-2xl leading-relaxed font-nunito">
+                Better Futures – North London
+              </h4>
+              <p class="text-lg text-[#7EAF2F] font-inter italic">
+                Residential Care Home
+              </p>
+            </div>
+          </div>
+          <div class="mt-4 ">
+            <p class="font-inter text-[#1C1C1C] font-medium text-base leading-normal">
+              Supporting children in a safe, nurturing environment
+            </p>
+          </div>
+          <div class="flex mt-2.5 gap-4">
+            <div class="flex items-center justify-center">
+              <img src="./images/location.png" alt="" class="w-8 h-8">
+              <p class="text-base font-inter">North London</p>
+            </div>
+            <div>
+             <a href="#" class=" py-5 px-8 bg-[#0167BA]
+          rounded-full text-base text-white font-inter w-full">
+            Get In Touch
+          </a>
+          </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================= MARKER 3 (Greenland) ================= -->
+      <div class="map-marker reveal-up" style="top:26%; left:35%; ">
+        <div class="marker-ring"></div>
+        <div class="marker-core">
+          <span class="plus-icon text-base md:text-4xl font-[380] -mt-1 md:-mt-2 items-center justify-center">+</span>
+        </div>
+        <!-- Tooltip -->
+        <div class="marker-tooltip  py-5 px-4 rounded-2xl">
+          <div class="flex items-start gap-[10px]">
+            <div class="bg-[#FF5B01] px-[12px] py-[14px] rounded-md">
+              <img src="./images/House.png" alt="" class="w-12 h-10">
+            </div>
+            <div>
+              <h4 class="font-extrabold text-2xl leading-relaxed font-nunito">
+                Better Futures – North London
+              </h4>
+              <p class="text-lg text-[#7EAF2F] font-inter italic">
+                Residential Care Home
+              </p>
+            </div>
+          </div>
+          <div class="mt-4 ">
+            <p class="font-inter text-[#1C1C1C] font-medium text-base leading-normal">
+              Supporting children in a safe, nurturing environment
+            </p>
+          </div>
+          <div class="flex mt-2.5 gap-4">
+            <div class="flex items-center justify-center">
+              <img src="./images/location.png" alt="" class="w-8 h-8">
+              <p class="text-base font-inter">North London</p>
+            </div>
+            <div>
+             <a href="#" class=" py-5 px-8 bg-[#0167BA]
+          rounded-full text-base text-white font-inter w-full">
+            Get In Touch
+          </a>
+          </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================= MARKER 4 (Central Africa) ================= -->
+      <div class="map-marker reveal-up" style="top:58%; left:50%; ">
+        <div class="marker-ring"></div>
+        <div class="marker-core">
+          <span class="plus-icon text-base md:text-4xl font-[380] -mt-1 md:-mt-2 items-center justify-center">+</span>
+        </div>
+        <!-- Tooltip -->
+        <div class="marker-tooltip  py-5 px-4 rounded-2xl">
+          <div class="flex items-start gap-[10px]">
+            <div class="bg-[#FF5B01] px-[12px] py-[14px] rounded-md">
+              <img src="./images/House.png" alt="" class="w-12 h-10">
+            </div>
+            <div>
+              <h4 class="font-extrabold text-2xl leading-relaxed font-nunito">
+                Better Futures – North London
+              </h4>
+              <p class="text-lg text-[#7EAF2F] font-inter italic">
+                Residential Care Home
+              </p>
+            </div>
+          </div>
+          <div class="mt-4 ">
+            <p class="font-inter text-[#1C1C1C] font-medium text-base leading-normal">
+              Supporting children in a safe, nurturing environment
+            </p>
+          </div>
+          <div class="flex mt-2.5 gap-4">
+            <div class="flex items-center justify-center">
+              <img src="./images/location.png" alt="" class="w-8 h-8">
+              <p class="text-base font-inter">North London</p>
+            </div>
+            <div>
+             <a href="#" class=" py-5 px-8 bg-[#0167BA]
+          rounded-full text-base text-white font-inter w-full">
+            Get In Touch
+          </a>
+          </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================= MARKER 5 (Middle East) ================= -->
+      <div class="map-marker reveal-up" style="top:48%; left:60%; ">
+        <div class="marker-ring"></div>
+        <div class="marker-core">
+          <span class="plus-icon text-base md:text-4xl font-[380] -mt-1 md:-mt-2 items-center justify-center">+</span>
+        </div>
+        <!-- Tooltip -->
+        <div class="marker-tooltip  py-5 px-4 rounded-2xl">
+          <div class="flex items-start gap-[10px]">
+            <div class="bg-[#FF5B01] px-[12px] py-[14px] rounded-md">
+              <img src="./images/House.png" alt="" class="w-12 h-10">
+            </div>
+            <div>
+              <h4 class="font-extrabold text-2xl leading-relaxed font-nunito">
+                Better Futures – North London
+              </h4>
+              <p class="text-lg text-[#7EAF2F] font-inter italic">
+                Residential Care Home
+              </p>
+            </div>
+          </div>
+          <div class="mt-4 ">
+            <p class="font-inter text-[#1C1C1C] font-medium text-base leading-normal">
+              Supporting children in a safe, nurturing environment
+            </p>
+          </div>
+          <div class="flex mt-2.5 gap-4">
+            <div class="flex items-center justify-center">
+              <img src="./images/location.png" alt="" class="w-8 h-8">
+              <p class="text-base font-inter">North London</p>
+            </div>
+            <div>
+             <a href="#" class=" py-5 px-8 bg-[#0167BA]
+          rounded-full text-base text-white font-inter w-full">
+            Get In Touch
+          </a>
+          </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================= MARKER 6 (Italy) ================= -->
+      <div class="map-marker reveal-up" style="top:40%; left:50%; ">
+        <div class="marker-ring"></div>
+        <div class="marker-core">
+          <span class="plus-icon text-base md:text-4xl font-[380] -mt-1 md:-mt-2 items-center justify-center">+</span>
+        </div>
+        <!-- Tooltip -->
+        <div class="marker-tooltip  py-5 px-4 rounded-2xl">
+          <div class="flex items-start gap-[10px]">
+            <div class="bg-[#FF5B01] px-[12px] py-[14px] rounded-md">
+              <img src="./images/House.png" alt="" class="w-12 h-10">
+            </div>
+            <div>
+              <h4 class="font-extrabold text-2xl leading-relaxed font-nunito">
+                Better Futures – North London
+              </h4>
+              <p class="text-lg text-[#7EAF2F] font-inter italic">
+                Residential Care Home
+              </p>
+            </div>
+          </div>
+          <div class="mt-4 ">
+            <p class="font-inter text-[#1C1C1C] font-medium text-base leading-normal">
+              Supporting children in a safe, nurturing environment
+            </p>
+          </div>
+          <div class="flex mt-2.5 gap-4">
+            <div class="flex items-center justify-center">
+              <img src="./images/location.png" alt="" class="w-8 h-8">
+              <p class="text-base font-inter">North London</p>
+            </div>
+            <div>
+             <a href="#" class=" py-5 px-8 bg-[#0167BA]
+          rounded-full text-base text-white font-inter w-full">
+            Get In Touch
+          </a>
+          </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================= MARKER 7 (Austria/Poland) ================= -->
+      <div class="map-marker reveal-up" style="top:33%; left:53%; ">
+        <div class="marker-ring"></div>
+        <div class="marker-core">
+          <span class="plus-icon text-base md:text-4xl font-[380] -mt-1 md:-mt-2 items-center justify-center">+</span>
+        </div>
+        <!-- Tooltip -->
+        <div class="marker-tooltip  py-5 px-4 rounded-2xl">
+          <div class="flex items-start gap-[10px]">
+            <div class="bg-[#FF5B01] px-[12px] py-[14px] rounded-md">
+              <img src="./images/House.png" alt="" class="w-12 h-10">
+            </div>
+            <div>
+              <h4 class="font-extrabold text-2xl leading-relaxed font-nunito">
+                Better Futures – North London
+              </h4>
+              <p class="text-lg text-[#7EAF2F] font-inter italic">
+                Residential Care Home
+              </p>
+            </div>
+          </div>
+          <div class="mt-4 ">
+            <p class="font-inter text-[#1C1C1C] font-medium text-base leading-normal">
+              Supporting children in a safe, nurturing environment
+            </p>
+          </div>
+          <div class="flex mt-2.5 gap-4">
+            <div class="flex items-center justify-center">
+              <img src="./images/location.png" alt="" class="w-8 h-8">
+              <p class="text-base font-inter">North London</p>
+            </div>
+            <div>
+             <a href="#" class=" py-5 px-8 bg-[#0167BA]
+          rounded-full text-base text-white font-inter w-full">
+            Get In Touch
+          </a>
+          </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- ================= FOOTER SECTION ================= -->
+   <section class="p-4 md:p-10 lg:px-20 lg:pt-20 lg:pb-15 bg-[#1C1C1C] rounded-t-2xl lg:rounded-t-[100px]">
+    <div class="relative grid grid-cols-1 lg:grid-cols-12 gap-20">
+      <div class="relative lg:col-span-7 reveal-wrapper">
+        <h1 class="font-nunito font-bold text-5xl md:font-extrabold xl:text-8xl leading-tight text-white reveal-text">
+          Get in Touch <br/>with Us
+        </h1>
+        <p class=" mt-2.5 font-inter text-sm md:text-lg text-white font-medium">
+          If you have questions or need guidance, our team is ready to listen and<br class="hidden md:block"/> support you.
+        </p>
+        <div class=" mt-5 flex gap-3 reveal-left">
+          <img src="./images/white-arrow.png" alt="" class="w-4 h-4 md:w-7 md:h-7 items-center justify-center">
+          <a href="#" class="text-base md:text-[22px] text-white font-inter font-medium leading-relaxed underline">info@betterfutures.in</a>
+        </div>
+        <div class=" mt-5 flex gap-3 reveal-left">
+          <img src="./images/white-arrow.png" alt="" class="w-4 h-4 md:w-7 md:h-7 items-center justify-center">
+          <a href="#" class="text-base md:text-[22px] text-white font-inter font-medium leading-relaxed underline">+123 456 7890</a>
+        </div>
+        <div class="mt-12 flex gap-[76px]">
+          <ul class="space-y-3">
+            <li class="font-inter font-normal text-sm md:text-xl text-[#FFFFFF80]">(Quick Links)</li>
+            <li class="font-inter font-normal text-sm md:text-xl text-white">About Us</li>
+            <li class="font-inter font-normal text-sm md:text-xl text-white">Services</li>
+            <li class="font-inter font-normal text-sm md:text-xl text-white">Contact Us</li>
+          </ul>
+          <ul class="space-y-3">
+            <li class="font-inter font-normal text-sm md:text-xl text-[#FFFFFF80]">(Connect with us)</li>
+            <li class="font-inter font-normal text-sm md:text-xl text-white">Facebook</li>
+            <li class="font-inter font-normal text-sm md:text-xl text-white">Twitter</li>
+            <li class="font-inter font-normal text-sm md:text-xl text-white">Instagram</li>
+          </ul>
+        </div>
+      </div>
+      <div class="relative lg:col-span-5">
+        <form action="" class="flex flex-col gap-6 reveal-up">
+          <div class="relative flex flex-col gap-2">
+            <label for="" class="font-inter text-white font-semibold text-lg">Name</label>
+            <input type="text" class="p-5 bg-[#141414] font-inter" placeholder="Your Name">
+          </div>
+
+          <div class="relative flex flex-col gap-2">
+            <label for="" class="font-inter text-white font-semibold text-lg">Email Address</label>
+            <input type="email" class="p-5 bg-[#141414] font-inter" placeholder="Enter your email">
+          </div>
+
+          <div class="relative flex flex-col gap-2">
+            <label for="" class="font-inter text-white font-semibold text-lg">Message</label>
+            <input type="email" class="p-5 bg-[#141414] font-inter" placeholder="Tell us something....">
+          </div>
+          <div>
+        <button type="submit" class="click-btn btn-style505 py-3 px-6 lg:py-5 lg:px-8 bg-[#0167BA]
+          rounded-full text-sm md:text-base text-white font-inter">
+          Submit
+        </button>
+      </div>
+        </form>
+      </div>
+    </div>
+    <div class="relative mt-14 border-t border-[#FFFFFF80] pt-4 flex flex-col md:flex-row justify-center md:justify-between items-center">
+      <p class="text-xs md:text-base font-inter font-medium text-white">Copyright © 2026 Better Futures. All rights reserved.</p>
+      <p class="text-xs md:text-base font-inter font-medium text-white">Privacy Policy  I  Terms of Use</p>
+    </div>
+
+   </section>
+  <!-- ================= MOBILE OFFCANVAS ================= -->
+  <section>
+    <div id="mobileMenu"
+      class="fixed inset-0 bg-black/80 z-50 transform translate-x-full transition-transform duration-300">
+
+      <div class="absolute right-0 top-0 w-[240px] h-full bg-[#f4f4f4] py-8 items-start">
+        <button class="mb-8 text-black w-14 text-2xl items-start"
+          onclick="document.getElementById('mobileMenu').classList.add('translate-x-full')">
+          ✕
+        </button>
+        <div class="flex  flex-col">
+
+          <!-- Menu -->
+          <ul class="flex flex-col gap-10 ">
+
+            <li><a href="#about"
+                class="py-4 pl-8 pr-40 text-base text-[#0167BA] font-semibold font-inter hover:text-[#f4f4f4] hover:bg-[#0167BA]">About</a>
+            </li>
+            <li><a href="#services"
+                class="py-4 pl-8 pr-40 text-base text-[#0167BA] font-semibold font-inter hover:text-[#f4f4f4] hover:bg-[#0167BA]">Services</a>
+            </li>
+            <li><a href="#contact"
+                class="py-4 pl-8 pr-40 text-base text-[#0167BA] font-semibold font-inter hover:text-[#f4f4f4] hover:bg-[#0167BA]">Contact</a>
+            </li>
+          </ul>
+
+          <!-- Icons + CTA -->
+          <div class="flex flex-col items-start px-8">
+            <div class="flex my-5 gap-4 ">
+              <a href="javascript:void(0)" onclick="openMobileSearch()"
+                class=" w-[52px] h-[52px] rounded-full shadow-md bg-white flex items-center justify-center">
+                <img src="./images/search.png" alt="" class="w-6 h-6">
+              </a>
+
+            </div>
+
+            <!-- CTA -->
+             <a href="#" class="click-btn btn-style505 py-3 px-6 lg:py-5 lg:px-8 bg-[#0167BA]
+          rounded-full text-sm md:text-base text-white font-inter">
+              Get In Touch
+            </a>
+
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- SEARCH CONTAINER -->
+    <div class="relative lg:hidden">
+
+      <!-- Search Box -->
+      <div id="mobileSearch" class="fixed inset-0 bg-white z-[999] hidden flex flex-col"> <!-- Top bar -->
+        <div class="flex items-center gap-3 px-4 py-4 border-b"> <button onclick="closeMobileSearch()"
+            class="text-2xl">←</button> <input id="mobileSearchInput" type="text" placeholder="Search products..."
+            class="flex-1 border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-[#025DAE]"
+            oninput="searchProductsMobile()" /> </div> <!-- Results -->
+        <ul id="mobileSearchResults" class="flex-1 overflow-y-auto divide-y"></ul>
+      </div>
+
+    </div>
+  </section>
+<!-- GSAP FIRST -->
+<script src="https://unpkg.com/gsap@3/dist/gsap.min.js"></script>
+<script src="https://unpkg.com/gsap@3/dist/ScrollTrigger.min.js"></script>
+
+<!-- THEN your files -->
+<script src="./js/global.js"></script>
+<script src="./js/animation.js"></script>
+
+</body>
+
+</html>
